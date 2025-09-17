@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maquillaje - Cosmética Seductiva</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="imagenes/Imagen1.png" />
+</head>
+<body>
+  <header>
+    <h1>Cosmética Seductiva</h1>
+    <nav>
+      <a href="index.html">Principal</a>
+      <a href="cuidado-piel.html">Cuidado de la piel</a>
+      <a href="maquillaje.html">Maquillaje</a>
+      <a href="accesorios.html">Accesorios</a>
+      <a href="cuidado-capilar.html">Cuidado capilar</a>
+      <a href="fragancias.html">Fragancias</a>
+      <a href="higiene.html">Higiene personal</a>
+      <a href="otros.html">Otros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Maquillaje</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="imagenes/maquillaje1.jpg" alt="Base de maquillaje">
+          <div class="nombre">Mascaras de pestañas</div>
+          <div class="precio">$8.50</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje2.jpg" alt="Máscara de pestañas">
+          <div class="nombre">Rubores</div>
+          <div class="precio">$12.33</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje3.jpg" alt="Delineador">
+          <div class="nombre">Delineadores</div>
+          <div class="precio">$8.70</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje4.jpg" alt="Rubor">
+          <div class="nombre">Esmaltes</div>
+          <div class="precio">$5.04</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje5.jpg" alt="Labial">
+          <div class="nombre">Bases</div>
+          <div class="precio">$7.13</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje6.jpg" alt="Sombras">
+          <div class="nombre">Sombras</div>
+          <div class="precio">$5.10</div>
+        <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje7.jpg" alt="Iluminador">
+          <div class="nombre">Uñas artificiales</div>
+          <div class="precio">$19.50</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/maquillaje8.jpg" alt="Corrector">
+          <div class="nombre">Pestañas postizas</div>
+          <div class="precio">$7.02</div>
+         <button class="agregar">Agregar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="abrir-carrito">🛒 Carrito (<span id="contador">0</span>)</div>
+
+  <div class="carrito" id="carrito">
+    <h3>Mi carrito</h3>
+    <div id="items-carrito"></div>
+    <p>Total: $<span id="total">0.00</span></p>
+    <button id="cerrar-carrito">Cerrar</button>
+  </div>
+
+  <script src="carrito.js"></script>
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const url = window.location.pathname.split("/").pop();
+    links.forEach(link => {
+      if(link.getAttribute('href') === url){
+        link.classList.add('activo');
+      }
+    });
+  </script>
+</body>
+</html>

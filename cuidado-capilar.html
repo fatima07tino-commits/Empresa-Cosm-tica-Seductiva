@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cuidado Capilar - Cosmética Seductiva</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="imagenes/Imagen1.png" />
+</head>
+<body>
+  <header>
+    <h1>Cosmética Seductiva</h1>
+    <nav>
+      <a href="index.html">Principal</a>
+      <a href="cuidado-piel.html">Cuidado de la piel</a>
+      <a href="maquillaje.html">Maquillaje</a>
+      <a href="accesorios.html">Accesorios</a>
+      <a href="cuidado-capilar.html">Cuidado capilar</a>
+      <a href="fragancias.html">Fragancias</a>
+      <a href="higiene.html">Higiene personal</a>
+      <a href="otros.html">Otros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Cuidado Capilar</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="imagenes/capilar1.jpg" alt="Shampoo Nutritivo">
+          <div class="nombre">Shampoo</div>
+          <div class="precio">$21.00</div>
+           <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar2.jpg" alt="Acondicionador">
+          <div class="nombre">Acondicionador</div>
+          <div class="precio">$7.40</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar3.jpg" alt="Mascarilla Capilar">
+          <div class="nombre">Aceites para el cabello</div>
+          <div class="precio">$5.95</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar4.jpg" alt="Aceite Capilar">
+          <div class="nombre">Keratina</div>
+          <div class="precio">$20.74</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar5.jpg" alt="Crema de Peinar">
+          <div class="nombre">Gota para el cabello</div>
+          <div class="precio">$6.96</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar6.jpg" alt="Gel Fijador">
+          <div class="nombre">Tinte para el cabello</div>
+          <div class="precio">$16.24</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar7.jpg" alt="Spray Termoprotector">
+          <div class="nombre">Gel para el cabello</div>
+          <div class="precio">$17.85</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/capilar8.jpg" alt="Espuma Capilar">
+          <div class="nombre">Pelucas</div>
+          <div class="precio">$36.45</div>
+          <button class="agregar">Agregar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="abrir-carrito">🛒 Carrito (<span id="contador">0</span>)</div>
+
+  <div class="carrito" id="carrito">
+    <h3>Mi carrito</h3>
+    <div id="items-carrito"></div>
+    <p>Total: $<span id="total">0.00</span></p>
+    <button id="cerrar-carrito">Cerrar</button>
+  </div>
+
+  <script src="carrito.js"></script>
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const url = window.location.pathname.split("/").pop();
+    links.forEach(link => {
+      if(link.getAttribute('href') === url){
+        link.classList.add('activo');
+      }
+    });
+  </script>
+</body>
+</html>

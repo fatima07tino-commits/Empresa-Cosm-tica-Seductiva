@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Higiene Personal - Cosmética Seductiva</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="imagenes/Imagen1.png" />
+</head>
+<body>
+  <header>
+    <h1>Cosmética Seductiva</h1>
+    <nav>
+      <a href="index.html">Principal</a>
+      <a href="cuidado-piel.html">Cuidado de la piel</a>
+      <a href="maquillaje.html">Maquillaje</a>
+      <a href="accesorios.html">Accesorios</a>
+      <a href="cuidado-capilar.html">Cuidado capilar</a>
+      <a href="fragancias.html">Fragancias</a>
+      <a href="higiene.html">Higiene personal</a>
+      <a href="otros.html">Otros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Higiene Personal</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="imagenes/higiene1.jpg" alt="Jabón Líquido">
+          <div class="nombre">Juego de 3 jabones</div>
+          <div class="precio">$20.01</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/higiene2.jpg" alt="Gel Antibacterial">
+          <div class="nombre">Desodorante hombre</div>
+          <div class="precio">$6.78</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/higiene3.jpg" alt="Cepillo Dental">
+          <div class="nombre">Desodorante mujer</div>
+          <div class="precio">$6.04</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/higiene4.jpg" alt="Pasta Dental">
+          <div class="nombre">Toallas humedas</div>
+          <div class="precio">$5.81</div>
+          <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/higiene5.jpg" alt="Desodorante">
+          <div class="nombre">Toallas femeninas</div>
+          <div class="precio">$5.25</div>
+          <button class="agregar">Agregar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="abrir-carrito">🛒 Carrito (<span id="contador">0</span>)</div>
+
+  <div class="carrito" id="carrito">
+    <h3>Mi carrito</h3>
+    <div id="items-carrito"></div>
+    <p>Total: $<span id="total">0.00</span></p>
+    <button id="cerrar-carrito">Cerrar</button>
+  </div>
+
+  <script src="carrito.js"></script>
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const url = window.location.pathname.split("/").pop();
+    links.forEach(link => {
+      if(link.getAttribute('href') === url){
+        link.classList.add('activo');
+      }
+    });
+  </script>
+</body>
+</html>

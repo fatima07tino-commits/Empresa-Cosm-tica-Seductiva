@@ -1,0 +1,302 @@
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f3f4f6, #e2e8f0);
+  color: #333;
+  line-height: 1.6;
+  display: flex; /* Layout lateral */
+  min-height: 100vh;
+}
+/* Barra lateral */
+header {
+  background: linear-gradient(180deg, hsl(325, 56%, 79%), #9b286f);
+  width: 250px;
+  padding: 30px 20px;
+  position: sticky;
+  top: 0;
+  left: 0;
+  /* height: 100vh; */ /* quitar esta línea */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 4px 0 10px rgba(0,0,0,0.2);
+}
+header h1 {
+  color: #ffffff;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Navegación vertical */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+nav a {
+  color: rgb(255, 254, 255);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px 18px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  text-align: center;
+}
+
+nav a:hover {
+  background: #ffffff;
+  color: #8a00b4;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transform: scale(1.05);
+}
+
+/* Enlace activo en la navegación */
+nav a.activo {
+  background: #ffffff;
+  color: #8a00b4;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transform: scale(1.05);
+}
+
+/* Contenido principal */
+
+main {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  justify-content: center; /* centro horizontal */
+  align-items: flex-start; /* arriba */
+  flex-wrap: wrap;
+  gap: 20px;
+  
+  /* NUEVO: scroll si es necesario */
+  overflow-y: auto;
+  max-height: 100vh; /* para evitar espacio blanco */
+}
+section {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  max-width: 600px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+section h2 {
+  color: #ff75f8;
+  font-size: 1.8rem;
+  border-bottom: 3px solid #ea00ff;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+/* Imagen de bienvenida */
+.imagen-bienvenida {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.imagen-bienvenida:hover {
+  transform: scale(1.05);
+}
+
+/* Galería de fotos animada */
+.galeria {
+  --d: 10s;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  position: relative;
+  z-index: 1;
+  margin: 20px auto;
+}
+
+.galeria > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 10px solid #f2f2f2;
+  box-shadow: 0 0 4px #0007;
+  animation: slide var(--d) infinite, z-order var(--d) infinite steps(1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.galeria img:last-child {
+  animation-name: slide, z-order-last;
+}
+
+.galeria > img:nth-child(1) { animation-delay: calc(0 * var(--d)); --r: 16deg; }
+.galeria > img:nth-child(2) { animation-delay: calc(-0.2 * var(--d)); --r: -1deg; }
+
+@keyframes slide {
+  10% { transform: translateX(120%) rotate(var(--r)); }
+  0%, 100%, 20% { transform: translateX(0%) rotate(var(--r)); }
+}
+
+@keyframes z-order {
+  10%, 20% { z-index: 1; }
+  80% { z-index: 2; }
+}
+
+@keyframes z-order-last {
+  10%, 20% { z-index: 1; }
+  90% { z-index: 2; }
+}
+
+.galeria > img:hover {
+  transform: scale(1.05) rotate(var(--r));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  z-index: 10 !important;
+}
+
+/* Productos en recuadro */
+.productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.producto {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 15px;
+  width: 150px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.producto .nombre {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #8a00b4;
+}
+
+.producto .precio {
+  margin-bottom: 10px;
+  color: #ff75f8;
+}
+
+.producto button {
+  background: linear-gradient(90deg, #ff75f8, #ea00ff);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.producto button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ea00ff, #ff75f8);
+}
+
+/* ==== BOTÓN FLOTANTE ==== */
+#abrir-carrito {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #9b286f;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+#abrir-carrito:hover {
+  background: #ff75f8;
+  color: #000;
+}
+
+/* ==== PANEL CARRITO ==== */
+.carrito {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  display: none;
+  z-index: 1000;
+}
+
+.carrito h3 {
+  margin-bottom: 10px;
+  color: #9b286f;
+}
+
+#items-carrito p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.carrito button {
+  background: crimson;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.carrito button:hover {
+  background: darkred;
+}
+/* Botones - y + dentro del carrito */
+.carrito div button {
+  background: linear-gradient(90deg, #ff75f8, #ea00ff);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 0 2px;
+  transition: all 0.2s ease;
+}
+
+.carrito div button:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #ea00ff, #ff75f8);
+}
+/* Ajustar imágenes de los productos */
+.producto img {
+  width: 100%;       /* Ocupa todo el ancho del contenedor */
+  height: 120px;     /* Altura fija, ajustable */
+  object-fit: cover; /* Mantiene proporción y recorta si es necesario */
+  border-radius: 10px;
+  margin-bottom: 10px;
+}

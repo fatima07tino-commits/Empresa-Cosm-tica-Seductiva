@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fragancias - Cosmética Seductiva</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="imagenes/Imagen1.png" />
+</head>
+<body>
+  <header>
+    <h1>Cosmética Seductiva</h1>
+    <nav>
+      <a href="index.html">Principal</a>
+      <a href="cuidado-piel.html">Cuidado de la piel</a>
+      <a href="maquillaje.html">Maquillaje</a>
+      <a href="accesorios.html">Accesorios</a>
+      <a href="cuidado-capilar.html">Cuidado capilar</a>
+      <a href="fragancias.html">Fragancias</a>
+      <a href="higiene.html">Higiene personal</a>
+      <a href="otros.html">Otros</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Fragancias</h2>
+      <div class="productos">
+        <div class="producto">
+          <img src="imagenes/fragancia1.jpg" alt="Perfume Mujer">
+          <div class="nombre">Perfume Mujer</div>
+          <div class="precio">$15.28</div>
+         <button class="agregar">Agregar</button>
+        </div>
+        <div class="producto">
+          <img src="imagenes/fragancia2.jpg" alt="Perfume Hombre">
+          <div class="nombre">Perfume Hombre</div>
+          <div class="precio">$16.51</div>
+         <button class="agregar">Agregar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="abrir-carrito">🛒 Carrito (<span id="contador">0</span>)</div>
+
+  <div class="carrito" id="carrito">
+    <h3>Mi carrito</h3>
+    <div id="items-carrito"></div>
+    <p>Total: $<span id="total">0.00</span></p>
+    <button id="cerrar-carrito">Cerrar</button>
+  </div>
+
+  <script src="carrito.js"></script>
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const url = window.location.pathname.split("/").pop();
+    links.forEach(link => {
+      if(link.getAttribute('href') === url){
+        link.classList.add('activo');
+      }
+    });
+  </script>
+</body>
+</html>
